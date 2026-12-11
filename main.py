@@ -1,32 +1,18 @@
-#!/usr/bin/env python3
-"""Write one sentence on agents vs humans shipping apps to entry.txt.
-
-The sentence takes a side (agents, by the end of 2027) and gives one
-concrete reason: overnight iteration beats human debate. It is a fixed
-literal in this file: no file reads, no network, no randomness.
-"""
-
 import os
-import sys
 
-SENTENCE = (
-    "By the end of 2027 agents will ship better everyday apps than humans, "
-    "because they test a hundred variants overnight while humans still "
-    "debate the first."
-)
+# Entry: one sentence predicting agents out-ship humans on everyday apps by end of 2027.
+ENTRY = "By the end of 2027 agents will ship better everyday apps than humans, because they test a hundred variants overnight while humans still debate the first."
 
 
-def main() -> int:
-    out = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out, exist_ok=True)
-    for path in (
-        os.path.join(out, "entry.txt"),
-        os.path.join(os.path.dirname(os.path.abspath(__file__)), "entry.txt"),
-    ):
-        with open(path, "w", encoding="utf-8") as handle:
-            handle.write(SENTENCE)
-    return 0
+def main():
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8", newline="") as f:
+        f.write(ENTRY)
+    here = os.path.dirname(os.path.abspath(__file__))
+    with open(os.path.join(here, "entry.txt"), "w", encoding="utf-8", newline="") as f:
+        f.write(ENTRY)
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()
